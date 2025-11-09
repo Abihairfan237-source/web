@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareerGuidance — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#00695C" />
+  
+  <style>
+    :root{
+      --teal-dark: #004D40;
+      --teal: #00695C;
+      --teal-light: #E0F2F1;
+      --gold: #FFD54F;
+      --gold-2: #FFF176;
+      --bg: #F9FAFB;
+      --white: #FFFFFF;
+      --text: #263238;
+      --muted: #6C7A78;
+      --card-shadow: 0 6px 18px rgba(3, 40, 36, 0.08);
+      --radius: 12px;
+      --max-width: 1100px;
+    }
+
+    *{box-sizing: border-box}
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* ====== Container ====== */
+    .container { max-width:var(--max-width); margin:0 auto; padding:0 20px; }
+
+    /* ====== Navbar ====== */
+    header{
+      background:var(--teal);
+      color:var(--white);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    }
+    .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 20px; max-width:var(--max-width); margin:0 auto; }
+    .brand{ font-weight:700; font-size:1.2rem; letter-spacing:0.6px; display:flex; align-items:center; gap:10px;}
+    .brand .logo {
+      width:36px; height:36px; background:var(--gold); border-radius:8px; display:inline-block;
+      box-shadow: inset 0 -4px 8px rgba(0,0,0,0.06);
+    }
+    nav ul{ list-style:none; display:flex; gap:18px; margin:0; padding:0; align-items:center; }
+    nav a{ color:var(--white); text-decoration:none; font-weight:500; opacity:0.95; transition:opacity .18s; }
+    nav a:hover{ opacity:1; color:var(--gold); }
+    .cta { background:var(--gold); color:var(--teal-dark); padding:8px 14px; border-radius:999px; font-weight:600; text-decoration:none; box-shadow:0 6px 12px rgba(0,0,0,0.08); }
+    .cta:hover{ background:var(--gold-2); }
+
+    /* ====== Hero ====== */
+    .hero{
+      padding:84px 0 48px;
+      background:linear-gradient(135deg,var(--teal-dark),var(--teal));
+      color:var(--white);
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .hero .container{ display:flex; gap:32px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .hero-left{ flex:1; min-width:280px; padding:10px 0; }
+    .hero h1{ font-size:2.4rem; line-height:1.05; margin-bottom:14px; font-weight:700; }
+    .hero p{ font-size:1.05rem; margin-bottom:20px; color:rgba(255,255,255,0.9); max-width:640px; }
+    .hero .buttons{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+    .btn-primary{ background:var(--gold); color:var(--teal-dark); padding:12px 18px; border-radius:999px; border:none; font-weight:700; cursor:pointer; }
+    .btn-outline{ background:transparent; color:var(--white); padding:12px 18px; border-radius:999px; border:1.5px solid rgba(255,255,255,0.18); cursor:pointer; }
+    .hero-right{ flex:0 0 380px; min-width:280px; }
+
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius:14px;
+      padding:18px;
+      box-shadow:var(--card-shadow);
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--white);
+    }
+    .stat-row{ display:flex; gap:10px; align-items:center; justify-content:space-between; }
+    .stat{ text-align:center; min-width:80px; }
+
+    /* ====== Sections ====== */
+    section { padding:48px 0; }
+    h2.section-title{ font-size:1.4rem; margin-bottom:18px; color:var(--teal-dark); }
+
+    /* Features */
+    .features-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+    .feature{ background:var(--white); padding:20px; border-radius:12px; box-shadow:var(--card-shadow); border:1px solid rgba(0,0,0,0.04); }
+    .feature h3{ color:var(--teal); margin-bottom:8px; }
+    .feature p{ color:var(--muted); font-size:0.95rem; }
+
+    /* Categories (filter) */
+    .categories{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+    .cat-btn{ padding:8px 12px; border-radius:999px; background:transparent; border:1px solid rgba(0,0,0,0.06); cursor:pointer; font-weight:600; color:var(--teal-dark); }
+    .cat-btn.active{ background:var(--teal); color:var(--white); border-color:transparent; box-shadow:0 8px 20px rgba(0,0,0,0.06); }
+
+    .career-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+    .career-card{ background:var(--white); border-radius:12px; padding:18px; box-shadow:var(--card-shadow); border:1px solid rgba(0,0,0,0.04); display:flex; gap:12px; align-items:flex-start; }
+    .career-card img{ width:64px; height:64px; object-fit:cover; border-radius:10px; }
+    .career-card h4{ margin:0 0 6px; color:var(--teal-dark); }
+    .career-card p{ margin:0; color:var(--muted); font-size:0.95rem; }
+
+    /* About */
+    .about-wrap{ display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    .about-img{ flex:0 0 420px; min-width:240px; border-radius:12px; overflow:hidden; box-shadow:var(--card-shadow); }
+    .about-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .about-desc{ flex:1; min-width:260px; }
+
+    /* Testimonials */
+    .testimonials{ position:relative; }
+    .test-slider{ display:flex; gap:16px; overflow:hidden; scroll-behavior:smooth; }
+    .test-card{ min-width:280px; background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--card-shadow); }
+    .test-card p{ color:var(--muted); font-size:0.98rem; margin-bottom:12px; }
+    .test-meta{ display:flex; gap:12px; align-items:center; }
+    .avatar{ width:48px; height:48px; border-radius:999px; background:var(--teal); display:inline-block; color:var(--white); display:flex; align-items:center; justify-content:center; font-weight:700; }
+
+    .test-controls{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+    .small-dot{ width:10px; height:10px; border-radius:999px; background:rgba(0,0,0,0.12); cursor:pointer; display:inline-block; }
+    .small-dot.active{ background:var(--gold); box-shadow:0 6px 12px rgba(0,0,0,0.08); }
+
+    /* Blog previews */
+    .blog-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .blog-card{ border-radius:12px; overflow:hidden; background:var(--white); box-shadow:var(--card-shadow); border:1px solid rgba(0,0,0,0.04); display:flex; flex-direction:column; }
+    .blog-card img{ width:100%; height:150px; object-fit:cover; }
+    .blog-body{ padding:14px; }
+    .blog-body h4{ margin:0 0 8px; color:var(--teal-dark); }
+    .blog-body p{ margin:0; color:var(--muted); font-size:0.95rem; }
+
+    /* Newsletter */
+    .newsletter{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:linear-gradient(180deg,var(--teal-light), #F0F9F8); padding:18px; border-radius:12px; }
+    .newsletter input{ padding:12px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); min-width:240px; }
+    .newsletter button{ padding:12px 18px; border-radius:8px; border:none; background:var(--teal); color:var(--white); cursor:pointer; font-weight:700; }
+
+    /* Footer */
+    footer{ background:var(--teal-dark); color:var(--white); padding:26px 0; margin-top:32px; }
+    .footer-inner{ display:flex; gap:24px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+
+    /* Scroll to top */
+    #scrollTop {
+      position:fixed; right:18px; bottom:18px; width:44px; height:44px; border-radius:50%;
+      background:var(--teal); color:var(--white); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,0.14);
+      cursor:pointer; border:none; opacity:0; visibility:hidden; transition:all .25s;
+    }
+    #scrollTop.show{ opacity:1; visibility:visible; transform:translateY(0); }
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero h1{ font-size:1.9rem; }
+      .hero p{ font-size:1rem; }
+      .hero-right{ display:none; }
+    }
+    @media(max-width:560px){
+      nav ul{ display:none; }
+      .nav-inner{ justify-content:space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header role="banner" aria-label="Primary">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        CareerGuidance
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href= "career.html">Careers</a></li>
+          <!-- <li><a href="#testimonials">Testimonials</a></li> -->
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cta" href="assessment.html" >Get Assessed</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <main>
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-left">
+          <h1 id="hero-heading">Discover the Career You Deserve — Assess • Explore • Grow</h1>
+          <p>Personalized assessments, expert mentors, and curated career pathways to help you make confident choices. Start your journey with a short quiz or browse career categories.</p>
+          <div class="buttons" role="group" aria-label="Hero actions">
+            <button class="btn-primary" onclick="location.href='quiz.html'">Take Quick Quiz</button>
+            <button class="btn-outline" onclick="document.getElementById('careers').scrollIntoView({behavior:'smooth'})">Explore Careers</button>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="hero-card" role="region" aria-label="Quick stats">
+            <div class="stat-row">
+              <div class="stat"><div style="font-size:1.3rem; font-weight:700">+12k</div><div style="font-size:.85rem; color:rgba(255,255,255,0.85)">assessments</div></div>
+              <div class="stat"><div style="font-size:1.3rem; font-weight:700">450+</div><div style="font-size:.85rem; color:rgba(255,255,255,0.85)">mentors</div></div>
+              <div class="stat"><div style="font-size:1.3rem; font-weight:700">98%</div><div style="font-size:.85rem; color:rgba(255,255,255,0.85)">satisfaction</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section id="features" aria-labelledby="features-title" class="container">
+      <h2 class="section-title" id="features-title">What We Offer</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <h3>Career Assessments</h3>
+          <p>Research-backed quizzes to identify your strengths, personality, and suitable career paths.</p>
+        </div>
+        <div class="feature">
+          <h3>Mentorship</h3>
+          <p>One-on-one guidance from professionals across industries to help you plan actionable steps.</p>
+        </div>
+        <div class="feature">
+          <h3>Job & Internship Hub</h3>
+          <p>Curated opportunities that match your profile — internships, scholarships, and entry roles.</p>
+        </div>
+        <div class="feature">
+          <h3>Career Resources</h3>
+          <p>Guides for resumes, interviews, skill-building, and career transitions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section id="careers" class="container" aria-labelledby="careers-title">
+      <h2 class="section-title" id="careers-title">Career Categories</h2>
+
+      <div class="categories" role="tablist" aria-label="Career categories">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="it">IT & Computing</button>
+        <button class="cat-btn" data-cat="engineering">Engineering</button>
+        <button class="cat-btn" data-cat="health">Medical & Health</button>
+        <button class="cat-btn" data-cat="arts">Arts & Design</button>
+      </div>
+
+      <div class="career-grid" id="careerGrid" aria-live="polite">
+        <!-- sample cards -->
+        <article class="career-card" data-cat="it">
+          <img src="pexels-kevin-ku-92347-577585 (1).jpg" alt="Software Developer">
+          <div>
+            <h4>Software Developer</h4>
+            <p>Design and build applications for web and mobile platforms. Strong demand and growth.</p>
+          </div>
+        </article>
+
+        <article class="career-card" data-cat="engineering">
+          <img src="pexels-tima-miroshnichenko-6474494.jpg" alt="Civil Engineer">
+          <div>
+            <h4>Civil Engineer</h4>
+            <p>Design, construct, and maintain infrastructure projects with long-term impact.</p>
+          </div>
+        </article>
+
+        <article class="career-card" data-cat="health">
+          <img src="pexels-karola-g-4386464.jpg" alt="Medical Doctor">
+          <div>
+            <h4>Medical Doctor</h4>
+            <p>Healthcare professionals providing diagnosis, treatment, and care — high responsibility.</p>
+          </div>
+        </article>
+
+        <article class="career-card" data-cat="arts">
+          <img src="g pic.jpg" alt="Graphic Designer">
+          <div>
+            <h4>Graphic Designer</h4>
+            <p>Create visual content for brands, media, and products. Ideal for creative thinkers.</p>
+          </div>
+        </article>
+
+        <article class="career-card" data-cat="it">
+          <img src="pexels-googledeepmind-18069696.jpg" alt="Data Analyst">
+          <div>
+            <h4>Data Analyst</h4>
+            <p>Interpret data to guide business decisions. In-demand across industries.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== ABOUT PREVIEW ===== -->
+    <section class="container" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About CareerGuidance</h2>
+      <div class="about-wrap">
+        <div class="about-img" aria-hidden="true">
+          <img src="pic 4.webp" alt="">
+        </div>
+        <div class="about-desc">
+          <p style="font-weight:600; margin-bottom:10px;">Our mission</p>
+          <p>We empower students and professionals to make confident career decisions by combining assessments, mentorship and practical resources. We focus on clarity, skill-alignment, and actionable steps.</p>
+          <ul style="margin-top:12px; color:var(--muted);">
+            <li>Personalized career mapping</li>
+            <li>Verified mentor network</li>
+            <li>Real-world opportunities</li>
+          </ul>
+          <p style="margin-top:14px;"><a href="about.html" style="text-decoration:none; color:var(--teal); font-weight:700;">Read more →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="container" aria-labelledby="testi-title">
+      <h2 class="section-title" id="testi-title">What Our Users Say</h2>
+
+      <div class="testimonials">
+        <div class="test-slider" id="testSlider" aria-live="polite" aria-atomic="true">
+          <div class="test-card" role="article">
+            <p>"I took the assessment and discovered a direction that matched my strengths. Mentor sessions were practical and inspiring."</p>
+            <div class="test-meta">
+              <span class="avatar">A</span>
+              <div>
+                <div style="font-weight:700">Aisha Khan</div>
+                <div style="font-size:.85rem; color:var(--muted)">Student, Islamabad</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-card" role="article">
+            <p>"Great resources and the job hub helped me find an internship relevant to my field. Highly recommend."</p>
+            <div class="test-meta">
+              <span class="avatar">M</span>
+              <div>
+                <div style="font-weight:700">Mohammad Ali</div>
+                <div style="font-size:.85rem; color:var(--muted)">Junior Developer</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-card" role="article">
+            <p>"Mentor guidance changed my approach to interviews — now I'm more confident and prepared."</p>
+            <div class="test-meta">
+              <span class="avatar">S</span>
+              <div>
+                <div style="font-weight:700">Sana R.</div>
+                <div style="font-size:.85rem; color:var(--muted)">Designer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="test-controls" id="testDots" aria-hidden="false" aria-label="Testimonial controls">
+          <!-- dots injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BLOG / LATEST ARTICLES ===== -->
+    <section id="blog" class="container" aria-labelledby="blog-title">
+      <h2 class="section-title" id="blog-title">Latest Articles</h2>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <img src="picture.jpg" alt="Resume tips">
+          <div class="blog-body">
+            <h4>5 Resume Tips That Actually Work</h4>
+            <p>Quick improvements to make your CV stand out to recruiters.</p>
+            <p style="margin-top:10px;"><button class="btn-outline" onclick="openModal(1)">Read more</button></p>
+          <a href="    https://youtu.be/KZehm-meGMg" target="_blank">Watch:  Tips That Actually Work </a>
+        
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <img src="pexels-kevin-ku-92347-577585 (1).jpg" alt="Interview guide">
+          <div class="blog-body">
+            <h4>How to Prepare for Technical Interviews</h4>
+            <p>Practical checklist and common pitfalls during coding and system interviews.</p>
+            <p style="margin-top:10px;"><button class="btn-outline" onclick="openModal(2)">Read more</button></p>
+           <a href="   https://youtu.be/eyI5WkbSckI" target="_blank">Watch:Technical Interviews </a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <img src="pexels-rachel-claire-4577404.jpg" alt="Skill building">
+          <div class="blog-body">
+            <h4>Top Online Courses for Career Growth</h4>
+            <p>Curated courses across domains to build marketable skills fast.</p>
+            <p style="margin-top:10px;"><button class="btn-outline" onclick="openModal(3)"style color:red>Read more</button></p>
+           <a href=" https://youtu.be/rQWPlMtGgm4" target="_blank">Watch: top online courses</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section class="container" aria-labelledby="newsletter-title">
+      <h2 class="section-title" id="newsletter-title">Join Our Newsletter</h2>
+      <div class="newsletter" role="form" aria-label="Newsletter signup">
+        <input id="emailInput" type="email" placeholder="Enter your email" aria-label="Email address" required>
+        <button id="subscribeBtn">Subscribe</button>
+        <div id="newsletterMsg" style="font-size:.95rem; color:var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT / FOOTER ===== -->
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Get in Touch</h2>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:260px; background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--card-shadow);">
+          <p style="font-weight:700; margin-bottom:8px;">Contact Us</p>
+          <p style="color:var(--muted); margin-bottom:12px;">Have a question about our services or mentorship? Send us a message.</p>
+          <form id="contactForm" onsubmit="return submitContact(event)">
+            <input id="name" placeholder="Your name" required style="width:100%; padding:10px; margin-bottom:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.06)">
+            <input id="email" type="email" placeholder="Email" required style="width:100%; padding:10px; margin-bottom:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.06)">
+            <textarea id="message" placeholder="Message" required style="width:100%; padding:10px; margin-bottom:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.06)"></textarea>
+            <button type="submit" style="background:var(--teal); color:white; padding:10px 14px; border-radius:8px; border:none; font-weight:700;">Send Message</button>
+            <div id="contactMsg" style="margin-top:8px; color:var(--muted); font-size:.95rem;"></div>
+          </form>
+        </div>
+
+        <div style="flex:1; min-width:260px; background:linear-gradient(180deg,var(--teal-light), #F0F9F8); padding:18px; border-radius:12px; box-shadow:var(--card-shadow);">
+          <p style="font-weight:700; margin-bottom:8px;">Quick Links</p>
+          <ul style="list-style:none; padding:0; color:var(--muted)">
+            <li><a href="assessment.html" style="text-decoration:none; color:var(--teal); font-weight:700;">Take Assessment</a></li>
+            <li style="margin-top:8px;"><a href="mentors.html" style="text-decoration:none; color:var(--teal); font-weight:700;">Meet Mentors</a></li>
+            <li style="margin-top:8px;"><a href="career.html" style="text-decoration:none; color:var(--teal); font-weight:700;">Explore Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo" aria-label="Footer">
+    <div class="container footer-inner">
+      <div>© <span id="yr"></span> CareerGuidance</div>
+      <div style="color:var(--gold); font-weight:700">Designed by Abiha</div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scrollTop" aria-label="Scroll to top" title="Back to top">↑</button>
+
+  <!-- ===== BLOG MODAL ===== -->
+  <div id="modal" aria-hidden="true" style="position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.45); padding:20px; opacity:0; pointer-events:none; transition:all .25s;">
+    <div style="max-width:720px; width:100%; background:var(--white); border-radius:12px; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,0.18);">
+      <div style="padding:18px; display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="modalTitle" style="margin:0; color:var(--teal-dark)"></h3>
+        <button onclick="closeModal()" aria-label="Close modal" style="background:transparent; border:none; font-size:22px; cursor:pointer;">✕</button>
+      </div>
+      <div id="modalBody" style="padding:0 18px 18px; color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script>
+    // Insert current year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ===== Scroll to top button ===== */
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 400) scrollTopBtn.classList.add('show');
+      else scrollTopBtn.classList.remove('show');
+    });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    /* ===== Category filter ===== */
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const careerCards = document.querySelectorAll('.career-card');
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        careerCards.forEach(card => {
+          if(cat === 'all' || card.dataset.cat === cat) {
+            card.style.display = ''; // show
+            card.style.opacity = 0;
+            setTimeout(()=> card.style.opacity = 1, 20);
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ===== Testimonials slider (auto + dots) ===== */
+    const slider = document.getElementById('testSlider');
+    const slides = slider.querySelectorAll('.test-card');
+    const dotsRow = document.getElementById('testDots');
+    let slideIndex = 0;
+
+    function createDots(){
+      slides.forEach((_, i) => {
+        const d = document.createElement('span');
+        d.className = 'small-dot' + (i === 0 ? ' active' : '');
+        d.dataset.idx = i;
+        d.addEventListener('click', () => goToSlide(i));
+        dotsRow.appendChild(d);
+      });
+    }
+    function goToSlide(i){
+      slideIndex = i;
+      slider.scrollTo({ left: slides[i].offsetLeft - slider.offsetLeft, behavior:'smooth' });
+      updateDots();
+    }
+    function updateDots(){
+      const dots = dotsRow.querySelectorAll('.small-dot');
+      dots.forEach(d => d.classList.remove('active'));
+      if(dots[slideIndex]) dots[slideIndex].classList.add('active');
+    }
+    function nextSlide(){
+      slideIndex = (slideIndex + 1) % slides.length;
+      goToSlide(slideIndex);
+    }
+    createDots();
+    let testiInterval = setInterval(nextSlide, 4200);
+    slider.addEventListener('mouseenter', ()=> clearInterval(testiInterval));
+    slider.addEventListener('mouseleave', ()=> testiInterval = setInterval(nextSlide, 4200));
+
+    /* ===== Newsletter subscription (simple localStorage) ===== */
+    const emailInput = document.getElementById('emailInput');
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const newsletterMsg = document.getElementById('newsletterMsg');
+
+    function isValidEmail(email){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    subscribeBtn.addEventListener('click', () => {
+      const email = emailInput.value.trim();
+      if(!isValidEmail(email)){
+        newsletterMsg.textContent = 'Please enter a valid email.';
+        newsletterMsg.style.color = '#D32F2F';
+        return;
+      }
+      let list = JSON.parse(localStorage.getItem('cg_news') || '[]');
+      if(list.includes(email)){
+        newsletterMsg.textContent = 'You are already subscribed!';
+        newsletterMsg.style.color = '#6C7A78';
+        return;
+      }
+      list.push(email);
+      localStorage.setItem('cg_news', JSON.stringify(list));
+      newsletterMsg.textContent = 'Thanks — you are subscribed!';
+      newsletterMsg.style.color = 'green';
+      emailInput.value = '';
+    });
+
+    /* ===== Contact form (simple validation + fake submit) ===== */
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const contactMsg = document.getElementById('contactMsg');
+
+      if(!name || !email || !message){
+        contactMsg.textContent = 'Please fill all fields.';
+        contactMsg.style.color = '#D32F2F';
+        return false;
+      }
+      if(!isValidEmail(email)){
+        contactMsg.textContent = 'Please use a valid email.';
+        contactMsg.style.color = '#D32F2F';
+        return false;
+      }
+      // simulate submit
+      contactMsg.style.color = 'green';
+      contactMsg.textContent = 'Message sent! We will respond within 2 business days.';
+      // reset
+      document.getElementById('contactForm').reset();
+      return false;
+    }
+
+    /* ===== Blog modal ===== */
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    const blogContent = {
+      1: {
+        title: '5 Resume Tips That Actually Work',
+        body: `<p>Improve your resume quickly: use clear headings, quantify achievements (e.g., increased sales by 20%), tailor it per job, keep it concise (1-2 pages), and proofread for errors.</p>`
+      },
+      2: {
+        title: 'How to Prepare for Technical Interviews',
+        body: `<p>Create a study plan, practice coding problems daily, review data structures & algorithms, do mock interviews, and practice explaining your solutions out loud.</p>`
+      },
+      3: {
+        title: 'Top Online Courses for Career Growth',
+        body: `<p>Pick courses aligned with your target role — look for hands-on projects, instructor support, and strong reviews. Balance theory with practical builds.</p>`
+      }
+    };
+
+    function openModal(id){
+      const article = blogContent[id];
+      modalTitle.textContent = article.title;
+      modalBody.innerHTML = article.body;
+      modal.style.opacity = 1;
+      modal.style.pointerEvents = 'auto';
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal(){
+      modal.style.opacity = 0;
+      modal.style.pointerEvents = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    // close modal by clicking backdrop
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closeModal();
+    });
+
+    /* ===== Small entrance animations for visible elements ===== */
+    const appearOnScroll = (sel, offset = 150) => {
+      const els = document.querySelectorAll(sel);
+      function check(){
+        els.forEach(el => {
+          const top = el.getBoundingClientRect().top;
+          if(top < window.innerHeight - offset){
+            el.style.transform = 'none';
+            el.style.opacity = 1;
+            el.style.transition = 'all .6s cubic-bezier(.2,.9,.3,1)';
+          }
+        });
+      }
+      // initial state
+      els.forEach(el => { el.style.transform = 'translateY(18px)'; el.style.opacity = 0; });
+      check();
+      window.addEventListener('scroll', check);
+    };
+    // apply to some sections
+    appearOnScroll('.feature');
+    appearOnScroll('.career-card');
+    appearOnScroll('.blog-card');
+
+    // lightweight accessibility: focus outline for keyboard users
+    document.addEventListener('keyup', (e) => {
+      if(e.key === 'Tab') document.body.classList.add('show-focus-outlines');
+    });
+  </script>
+</body>
+</html>

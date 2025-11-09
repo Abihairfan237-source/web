@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Career Guidance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8f9fc;
+      color: #333;
+    }
+
+    header {
+      background:#00695C;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      flex-wrap: wrap;
+    }
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(rgba(0,105,92,0.8), rgba(0,77,64,0.8)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216') center/cover no-repeat;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #ffe600;
+    }
+
+    .career-section {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .career-section h2 {
+      color:#00695C ;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .career-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      text-align: left;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .career-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .career-card h3 {
+      color:#00695C  ;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .career-card p {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .read-more-btn {
+      display: inline-block;
+      background: #ffe600;
+      color:#00695C  ;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .read-more-btn:hover {
+      background:#00695C ;
+      color: white;
+    }
+
+    .hidden-content {
+      display: none;
+      margin-top: 15px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background:#00695C ;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CareerGuidance</h1>
+    <nav>
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="career.html" style="color:#FFEB3B;">Careers</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <!-- <li><a href="#">Mentors</a></li> -->
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cta" href="assessment.html" >Get Assessed</a></li>
+         
+           </ul>
+    </nav>
+  </header>
+
+
+       
+   
+<section class="hero">
+    <h2>Explore Career Opportunities</h2>
+    <p>Find detailed information about top career fields — from Medicine to Media, Engineering to Entrepreneurship — and discover where your future lies!</p>
+  </section>
+
+ 
+
+  <section class="career-section">
+    <h2>Explore Career Fields</h2>
+    <p>Select a career field below to learn about its importance, branches, and opportunities.</p>
+
+    <div class="career-grid">
+      
+      <!-- Medical -->
+      <div class="career-card">
+        <h3>Medical</h3>
+        <p>Medical careers focus on health, healing, and improving lives through science and compassion.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> MBBS, Dentistry, Nursing, Physiotherapy, Pharmacy, Biomedical Engineering.</p>
+          <p><strong>Importance:</strong> Healthcare professionals are vital in every society and always in demand.</p>
+          <a href=" https://youtu.be/MG8zz0ssOWY" target="_blank">Watch: Medical Career Overview</a>
+        </div>
+      </div>
+
+      <!-- Engineering -->
+      <div class="career-card">
+        <h3>Engineering</h3>
+        <p>Engineers build the world around us — from bridges to software to sustainable energy systems.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> Civil, Mechanical, Electrical, Software, Chemical, Mechatronics.</p>
+          <p><strong>Scope:</strong> Engineering jobs are highly paid and innovative worldwide.</p>
+          <a href="https://youtu.be/6W_qs_Usylg" target="_blank">Watch: Careers in Engineering</a>
+        </div>
+      </div>
+
+      <!-- IT -->
+      <div class="career-card">
+        <h3>Information Technology</h3>
+        <p>IT careers involve working with software, networks, and technology solutions for digital innovation.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> Software Development, Cybersecurity, AI, Data Science, Web Design.</p>
+          <p><strong>Importance:</strong> IT is the fastest-growing industry globally, with endless opportunities.</p>
+          <a href=" https://youtu.be/Js1iI02Ocrw" target="_blank">Watch: IT Career Guide</a>
+        </div>
+      </div>
+
+      <!-- Business -->
+      <div class="career-card">
+        <h3>Business & Finance</h3>
+        <p>Business professionals drive success through strategy, management, and financial decisions.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> Accounting, Marketing, Management, Economics, Entrepreneurship.</p>
+          <p><strong>Scope:</strong> Business graduates are key players in both corporate and startup sectors.</p>
+          <a href="   https://youtu.be/V8YSA7hTXl4" target="_blank">Watch: Business Career Options</a>
+        </div>
+      </div>
+
+      <!-- Arts -->
+      <div class="career-card">
+        <h3>Arts & Design</h3>
+        <p>Creative fields that allow self-expression through visual arts, media, and design innovation.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> Graphic Design, Fashion Design, Film, Interior Design, Photography.</p>
+          <p><strong>Scope:</strong> Artistic skills are in high demand in digital and entertainment industries.</p>
+          <a href="https://youtu.be/_IIA2qklHsg" target="_blank">Watch: Arts Career Insights</a>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="career-card">
+        <h3>Education</h3>
+        <p>Education professionals inspire, teach, and shape the next generation’s learning journey.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> Teaching, Educational Psychology, Curriculum Design, Administration.</p>
+          <p><strong>Importance:</strong> Teachers are essential for building knowledgeable and ethical societies.</p>
+          <a href=" https://youtu.be/DlN3Lx8r2H8" target="_blank">Watch: Teaching as a Career</a>
+        </div>
+      </div>
+
+      <!-- Psychology -->
+      <div class="career-card">
+        <h3>Psychology</h3>
+        <p>Psychologists study human behavior and mental processes to promote well-being and understanding.</p>
+        <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+        <div class="hidden-content">
+          <p><strong>Sub-fields:</strong> Clinical, Counseling, Educational, Industrial, Forensic Psychology.</p>
+          <p><strong>Importance:</strong> Mental health awareness is creating new global opportunities.</p>
+          <a href="  https://youtu.be/zHoWLCPxOEM" target="_blank">Watch: Psychology Careers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 CareerGuidance | Designed by Abiha & Nawal</p>
+  </footer>
+
+  <script>
+    function toggleContent(button) {
+      const content = button.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+        button.textContent = "Read More";
+      } else {
+        content.style.display = "block";
+        button.textContent = "Read Less";
+      }
+      
+    }
+  </script>
+
+</body>
+</html>

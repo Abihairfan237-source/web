@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Assessed | Career Guidance Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #E0F2F1;
+      color: #004D40;
+    }
+
+    header {
+      background: #00695C;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #FFD54F;
+    }
+
+    .hero {
+      height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,105,92,0.8), rgba(0,77,64,0.8)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') center/cover no-repeat;
+      color: white;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      animation: fadeInUp 1s ease;
+    }
+
+    .start-btn {
+      background: #FFD54F;
+      color: #004D40;
+      padding: 14px 35px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 15px rgba(255,213,79,0.4);
+    }
+
+    .start-btn:hover {
+      background: #FFF176;
+      box-shadow: 0 0 25px rgba(255,213,79,0.8);
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #004D40;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CareerGuidance</h1>
+    <nav>
+      <ul>
+
+
+        <li><a href="#home">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href= "career.html">Careers</a></li>
+          <!-- <li><a href="#testimonials">Testimonials</a></li> -->
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cta" href="assessment.html" >Get Assessed</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Discover Your True Career Path</h2>
+    <p>Not sure which field suits your personality and skills? Our smart career assessment helps you understand your strengths, passions, and the career paths that truly match you. 
+      Take the quiz and uncover your potential today!</p>
+    <button><a class="start-btn" href="quiz.html">Start Career Quiz →</button>
+  </section>
+
+  <footer>
+    <p>© 2025 CareerGuidance | Designed by Abiha</p>
+  </footer>
+
+  <script>
+    // JS to add glowing pulse when button is hovered
+    const btn = document.getElementById("startQuizBtn");
+    btn.addEventListener("click", () => {
+      btn.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        btn.style.transform = "scale(1)";
+        window.location.href = "assessment.html";
+      }, 300);
+    });
+  </script>
+</body>
+</html>

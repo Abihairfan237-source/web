@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Assessment | Career Guidance Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #F9FAFB;
+      color: #333;
+    }
+
+    header {
+      background: #00695C;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #FFD54F;
+    }
+
+    /* Quiz Container */
+    .quiz-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .quiz-container h2 {
+      color: #004D40;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .options button {
+      background: #E0F2F1;
+      color: #004D40;
+      border: 2px solid transparent;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .options button:hover {
+      background: #FFD54F;
+      color: #004D40;
+      transform: scale(1.03);
+    }
+
+    .next-btn {
+      margin-top: 25px;
+      background: #00695C;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background: #004D40;
+    }
+
+    .result {
+      display: none;
+      text-align: center;
+      color: #004D40;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .result h2 {
+      margin-bottom: 10px;
+      color: #00695C;
+    }
+
+    footer {
+      background: #004D40;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 60px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CareerGuidance</h1>
+    <nav>
+      <ul>
+        
+         <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href= "career.html">Careers</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cta" href="assessment.html" style="color:#FFEB3B;">Get Assessed</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <div class="quiz-container" id="quiz">
+    <h2>Career Assessment Quiz</h2>
+    <p class="question" id="question">Loading question...</p>
+    <div class="options" id="options"></div>
+    <button class="next-btn" id="nextBtn">Next</button>
+  </div>
+
+  <div class="result" id="result">
+    <h2>Your Ideal Career Field:</h2>
+    <p id="careerResult"></p>
+    <a href="career.html" style="color:#00695C; text-decoration:none; font-weight:600;">Explore Careers →</a>
+  </div>
+
+  <footer>
+    <p>© 2025 CareerGuidance | Designed by Abiha</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      // Easy Questions
+      { question: "Which activity do you enjoy the most?", options: ["Solving puzzles", "Drawing or painting", "Helping others", "Working with computers"], category: ["Logic", "Creative", "Social", "Tech"] },
+      { question: "Do you prefer working alone or in a team?", options: ["Alone", "Team", "Either", "Depends on task"], category: ["Independent", "Social", "Flexible", "Flexible"] },
+      { question: "Which subject did you like most in school?", options: ["Maths", "Art", "Biology", "Computer"], category: ["Logic", "Creative", "Medical", "Tech"] },
+
+      // Medium
+      { question: "What motivates you most?", options: ["Solving real-world problems", "Creating something new", "Helping people", "Earning a high salary"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "Which word describes you best?", options: ["Analytical", "Imaginative", "Empathetic", "Organized"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "You like jobs that involve:", options: ["Numbers", "Designing", "Teaching", "Planning"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "Which environment do you prefer?", options: ["Office", "Studio", "Hospital", "Lab"], category: ["Business", "Creative", "Medical", "Logic"] },
+
+      // Difficult
+      { question: "If facing a complex issue, you:", options: ["Break it into parts", "Think outside the box", "Discuss with people", "Plan strategy"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "You are more likely to enjoy:", options: ["Data analysis", "Story writing", "Counseling", "Marketing"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "Which skill describes you?", options: ["Critical thinking", "Creativity", "Empathy", "Leadership"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "When making decisions, you rely on:", options: ["Facts", "Intuition", "Feelings", "Trends"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "You are inspired by people who:", options: ["Invent", "Create", "Serve", "Lead"], category: ["Logic", "Creative", "Social", "Business"] },
+      { question: "Your dream project would be:", options: ["Building an app", "Designing a logo", "Organizing charity", "Running a company"], category: ["Tech", "Creative", "Social", "Business"] },
+      { question: "If given free time, you would:", options: ["Learn coding", "Make art", "Volunteer", "Read about startups"], category: ["Tech", "Creative", "Social", "Business"] },
+      { question: "What’s your biggest strength?", options: ["Problem solving", "Innovation", "Communication", "Decision making"], category: ["Logic", "Creative", "Social", "Business"] }
+    ];
+
+    let currentQuestion = 0;
+    let scores = { Logic: 0, Creative: 0, Social: 0, Business: 0, Tech: 0, Medical: 0, Independent: 0, Flexible: 0 };
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizEl = document.getElementById("quiz");
+    const resultEl = document.getElementById("result");
+    const careerResultEl = document.getElementById("careerResult");
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(q.category[index]);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(category) {
+      scores[category]++;
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+        nextBtn.disabled = true;
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      quizEl.style.display = "none";
+      resultEl.style.display = "block";
+      const topCategory = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+      let career = "";
+      switch (topCategory) {
+        case "Logic": career = "Engineering, Research, or Data Science"; break;
+        case "Creative": career = "Design, Media, or Arts"; break;
+        case "Social": career = "Teaching, Counseling, or Psychology"; break;
+        case "Business": career = "Marketing, Finance, or Management"; break;
+        case "Tech": career = "IT, Software Development, or Cybersecurity"; break;
+        case "Medical": career = "Medicine, Nursing, or Biotech"; break;
+        default: career = "Multidisciplinary careers — explore more fields!";
+      }
+      careerResultEl.textContent = career;
+    }
+
+    loadQuestion();
+    nextBtn.disabled = true;
+  </script>
+</body>
+</html>
